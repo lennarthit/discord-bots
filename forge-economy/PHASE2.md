@@ -1,0 +1,5 @@
+WORK_MIN_REWARD, WORK_MAX_REWARD, WORK_COOLDOWN_SECONDS, DAILY_REWARD, DAILY_STREAK_BONUS, and DAILY_MAX_STREAK_BONUS_DAYS are validated environment configuration. Member cooldowns and streak dates are stored persistently in SQLite. Defaults are 50–100 Fire Coins per work action, a 60-minute work cooldown, and a 250 Fire Coin daily claim plus 50 Fire Coins per consecutive day (bonus capped after seven bonus days). The daily calendar follows ECONOMY_TIMEZONE (Europe/Berlin by default).
+
+Phase 2 provides `/balance`, `/profile`, `/leaderboard`, `/transactions`, `/work`, `/work-info`, `/daily`, and `/daily-leaderboard`. Work and daily grants create transaction ledger entries and update wallets in the same database transaction. Reward request identifiers are unique, wallet balances are constrained to non-negative values, and cooldown/streak state survives restarts.
+
+To run tests locally, `pytest` from this directory. The bot syncs slash commands on startup. The configured Discord bot needs the `applications.commands` scope in addition to the `bot` scope when invited.

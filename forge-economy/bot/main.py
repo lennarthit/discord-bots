@@ -4,6 +4,7 @@ import os
 import time
 
 import discord
+from discord.ext import commands
 
 from config import settings
 
@@ -15,14 +16,19 @@ logging.basicConfig(
 logger = logging.getLogger("forge_economy.bot")
 
 
-class ForgeEconomyBot(discord.Client):
-    """Single Discord bot process; feature cogs are added in later phases."""
+class ForgeEconomyBot(commands.Bot):
+    """Single Discord bot process with Phase 2 economy commands."""
 
     def __init__(self) -> None:
         intents = discord.Intents.none()
         intents.guilds = True
-        super().__init__(intents=intents)
+        super().__init__(command_prefix=commands.when_mentioned, intents=intents)
         self._heartbeat_task: asyncio.Task[None] | None = None
+
+    async def setup_hook(self) -> None:
+        await self.load_extension("bot.cogs.economy.commands")
+        synced = await self.tree.sync()
+        logger.info("Synced %d application commands", len(synced))
 
     async def on_ready(self) -> None:
         logger.info("Discord bot connected as %s", self.user)
