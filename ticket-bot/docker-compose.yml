@@ -1,0 +1,16 @@
+services:
+  ticket-bot:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TICKET_CONFIG_PATH: /app/config.yaml
+      TICKET_DATABASE_PATH: /app/data/tickets.sqlite3
+      TICKET_TRANSCRIPT_DIR: /app/data/transcripts
+    volumes:
+      - ticket_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ticket_data:

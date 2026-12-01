@@ -1,0 +1,44 @@
+guild_id: 0 # Set to your server ID to sync commands only to that server; 0 syncs globally.
+support_role_ids: []
+administrator_role_ids: []
+transcript_channel_id: 0
+log_channel_id: 0
+max_open_tickets_per_user: 1
+ticket_name_format: "ticket-{ticket_id:06d}-{username}"
+database_path: data/tickets.sqlite3
+transcript_directory: data/transcripts
+colors:
+  primary: "#5865F2"
+  success: "#2ECC71"
+  warning: "#F1C40F"
+  error: "#E74C3C"
+panel:
+  title: "Contact Support"
+  description: "Choose the category that best matches your request. A member of our team will be with you as soon as possible."
+  footer: "Support team"
+categories:
+  - key: general
+    name: General Support
+    description: "Questions and general assistance"
+    welcome_message: "Thanks for contacting support. Please describe what you need help with."
+    discord_category_id: 0
+  - key: technical
+    name: Technical Support
+    description: "Technical issues and troubleshooting"
+    welcome_message: "Please describe the issue and include any relevant steps to reproduce it."
+    discord_category_id: 0
+  - key: recruitment
+    name: Recruitment
+    description: "Questions about joining the team"
+    welcome_message: "Thanks for your interest. Please tell us a little about yourself."
+    discord_category_id: 0
+  - key: reports
+    name: Reports
+    description: "Report a user or an incident"
+    welcome_message: "Please share the relevant details and any evidence you have."
+    discord_category_id: 0
+  - key: other
+    name: Other
+    description: "Anything that does not fit another category"
+    welcome_message: "Please describe how we can help."
+    discord_category_id: 0
